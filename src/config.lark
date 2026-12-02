@@ -7,10 +7,12 @@ declaration: NAME ":" value ";"
       | reference
 
 array: "{" (value ".")* "}"
-dictionary: "begin" entry* "end"
+dictionary: _BEGIN entry* _END
 entry: NAME ":=" value ";"
 reference: "!" "[" NAME "]"
 
+_BEGIN: /begin(?![_a-zA-Z])/
+_END: /end(?![_a-zA-Z])/
 NAME: /[_a-zA-Z]+/
 NUMBER: /[+-]?\d+\.?\d*[eE][+-]?\d+/
 STRING: /"[^"\r\n]*"/

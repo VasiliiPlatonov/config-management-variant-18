@@ -57,7 +57,7 @@ class LanguageTests(unittest.TestCase):
 
     def test_invalid_syntax(self):
         samples = (
-            "12", "1.2", "{ 1e0 }", "begin x := 1e0 end",
+            "12", "1.2", "beginend", "{ 1e0 }", "begin x := 1e0 end",
             "begin x1 := 1e0; end", '"open', "(comment\nopen",
             "begin\nx := 1e0;",
         )
